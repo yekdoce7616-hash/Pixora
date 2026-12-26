@@ -1,0 +1,6 @@
+{
+  "name": "Pixora",
+  "description": "Dark charcoal photo studio with a layered canvas editor, client-side format converter (JPG, PNG, WEBP, BMP, ICO, PDF, SVG, ZIP), and server-side AI image enhancer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

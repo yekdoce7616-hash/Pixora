@@ -1,0 +1,582 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Vazirmatn", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-charcoal-950: #0d0e11;
+  --color-charcoal-900: #121316;
+  --color-charcoal-850: #16181d;
+  --color-charcoal-800: #1c1f26;
+  --color-charcoal-750: #22262e;
+  --color-charcoal-700: #2c313b;
+  --color-amber-studio: #f0a43b;
+  --color-amber-studio-hover: #f5b357;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html[lang="en"] body {
+  font-family: "Manrope", "Vazirmatn", system-ui, sans-serif;
+}
+
+html[lang="fa"] body {
+  font-family: "Vazirmatn", "Manrope", system-ui, sans-serif;
+}
+
+.checker-bg {
+  background-color: #16181d;
+  background-image:
+    linear-gradient(45deg, #1f2229 25%, transparent 25%),
+    linear-gradient(-45deg, #1f2229 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f2229 75%),
+    linear-gradient(-45deg, transparent 75%, #1f2229 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #2c313b;
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f0a43b;
+  border: 2px solid #121316;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f0a43b;
+  border: 2px solid #121316;
+  cursor: pointer;
+}
+
+@keyframes pixora-marching-ants {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes pixora-3d-float-lg {
+  0%, 100% {
+    transform: rotateX(11deg) rotateY(-14deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-9deg) rotateY(15deg) translateY(-7px);
+  }
+}
+
+@keyframes pixora-3d-float-sm {
+  0%, 100% {
+    transform: rotateX(10deg) rotateY(-12deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-8deg) rotateY(12deg) translateY(-2px);
+  }
+}
+
+@keyframes pixora-neon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pixora-edge-beam-run {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pixora-orb-pulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes pixora-orb-sparkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: rotate(0deg) scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.18);
+  }
+}
+
+@keyframes pixora-halo-breathe {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pixora-text-3d-emerge {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(24deg) translateY(26px) translateZ(-48px) scale(0.94);
+    filter: blur(10px);
+  }
+  42% {
+    opacity: 0.45;
+    transform: perspective(900px) rotateX(8deg) translateY(10px) translateZ(-16px) scale(0.98);
+    filter: blur(3px);
+  }
+  75% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0px) translateZ(0px) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0px) translateZ(0px) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes pixora-title-shimmer {
+  0%, 100% {
+    text-shadow:
+      0 2px 0 rgba(15, 17, 22, 0.9),
+      0 10px 28px rgba(240, 164, 59, 0.25),
+      0 0 18px rgba(56, 189, 248, 0.16);
+  }
+  50% {
+    text-shadow:
+      0 2px 0 rgba(15, 17, 22, 0.9),
+      0 12px 34px rgba(240, 164, 59, 0.45),
+      0 0 28px rgba(56, 189, 248, 0.34);
+  }
+}
+
+@keyframes pixora-splash-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pixora-logo-enter {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translateY(18px) translateZ(-90px) scale(0.84) rotateX(18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0px) translateZ(0px) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes pixora-divider-expand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pixora-3d-title-float {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(3deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-3deg) translateY(-3px);
+  }
+}
+
+@keyframes pixora-file-guide-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(240, 164, 59, 0.72), 0 0 18px rgba(240, 164, 59, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(240, 164, 59, 0), 0 0 28px rgba(240, 164, 59, 0.75);
+  }
+}
+
+.pixora-3d-float-lg {
+  animation: pixora-3d-float-lg 4.6s ease-in-out infinite;
+}
+
+.pixora-3d-float-sm {
+  animation: pixora-3d-float-sm 5.2s ease-in-out infinite;
+}
+
+.pixora-neon-spinner {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(56, 189, 248, 0.25) 48deg,
+    #38bdf8 95deg,
+    #f0a43b 160deg,
+    #fff8db 195deg,
+    #f0a43b 235deg,
+    transparent 305deg,
+    transparent 360deg
+  );
+  animation: pixora-neon-spin 3.2s linear infinite;
+}
+
+.pixora-edge-beam {
+  stroke-dasharray: 26 74;
+  animation: pixora-edge-beam-run 3.1s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(240, 164, 59, 0.9))
+    drop-shadow(0 0 11px rgba(56, 189, 248, 0.55));
+}
+
+.pixora-orb-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pixora-orb-pulse 0.85s ease-in-out infinite;
+}
+
+.pixora-orb-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pixora-orb-sparkle 0.72s ease-in-out infinite;
+}
+
+.pixora-3d-halo {
+  animation: pixora-halo-breathe 2.6s ease-in-out infinite;
+}
+
+.pixora-text-emerge-1 {
+  opacity: 0;
+  animation:
+    pixora-text-3d-emerge 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards,
+    pixora-title-shimmer 3.2s ease-in-out 2.5s infinite,
+    pixora-3d-title-float 4.4s ease-in-out 2.8s infinite;
+}
+
+.pixora-3d-title {
+  text-shadow:
+    0 1px 0 #94a3b8,
+    0 2px 0 #475569,
+    0 3px 0 #1e293b,
+    0 8px 22px rgba(240, 164, 59, 0.35),
+    0 0 30px rgba(56, 189, 248, 0.2);
+}
+
+.pixora-logo-stage-enter {
+  animation: pixora-logo-enter 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pixora-divider-expand {
+  opacity: 0;
+  transform-origin: center;
+  animation: pixora-divider-expand 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.45s forwards;
+}
+
+.pixora-text-emerge-2 {
+  opacity: 0;
+  animation: pixora-text-3d-emerge 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+}
+
+.pixora-text-emerge-3 {
+  opacity: 0;
+  animation: pixora-text-3d-emerge 2.5s cubic-bezier(0.22, 1, 0.36, 1) 3.1s forwards;
+}
+
+.pixora-text-emerge-4 {
+  opacity: 0;
+  animation: pixora-text-3d-emerge 2.4s cubic-bezier(0.22, 1, 0.36, 1) 4.45s forwards;
+}
+
+.pixora-file-guide-pulse {
+  animation: pixora-file-guide-pulse 0.9s ease-in-out 2;
+}
+
+.pixora-splash-bar {
+  transform-origin: left center;
+  animation: pixora-splash-progress 7.45s linear forwards;
+}
+
+@keyframes pixora-icon-kinetic {
+  0% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4.5px) scale(1.52) rotate(-14deg);
+  }
+  52% {
+    transform: translateY(-2.5px) scale(1.34) rotate(12deg);
+  }
+  78% {
+    transform: translateY(-4px) scale(1.44) rotate(-6deg);
+  }
+  100% {
+    transform: translateY(-3px) scale(1.38) rotate(0deg);
+  }
+}
+
+@keyframes pixora-icon-hover-breathe {
+  0%, 100% {
+    transform: translateY(-2.5px) scale(1.34) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.48) rotate(5deg);
+  }
+}
+
+@keyframes pixora-btn-3d-idle-glow {
+  0%, 100% {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
+      inset 0 -3px 0 rgba(120, 62, 5, 0.58),
+      0 5px 0 rgba(110, 56, 4, 0.65),
+      0 9px 20px rgba(240, 164, 59, 0.28);
+  }
+  50% {
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.58),
+      inset 0 -3px 0 rgba(120, 62, 5, 0.52),
+      0 5px 0 rgba(110, 56, 4, 0.6),
+      0 12px 28px rgba(240, 164, 59, 0.5);
+  }
+}
+
+@keyframes pixora-btn-hover-pulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.48),
+      inset 0 -2.5px 0 rgba(0, 0, 0, 0.34),
+      0 8px 0 rgba(0, 0, 0, 0.42),
+      0 16px 32px rgba(240, 164, 59, 0.38),
+      0 0 16px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.62),
+      inset 0 -2.5px 0 rgba(0, 0, 0, 0.28),
+      0 9px 0 rgba(0, 0, 0, 0.38),
+      0 20px 38px rgba(240, 164, 59, 0.54),
+      0 0 22px rgba(56, 189, 248, 0.28);
+  }
+}
+
+/* Global Clear, Glossy 3D Animated Button System */
+button:not(:disabled):not([role="menuitem"]) {
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    filter 220ms ease,
+    text-shadow 220ms ease;
+}
+
+/* Tangible translucent 3D bevel & deep bottom thickness on all visible buttons */
+button.border:not(:disabled):not([role="menuitem"]):not(:has(.pixora-3d-stage)),
+button[class*="bg-"]:not(:disabled):not([role="menuitem"]):not(:has(.pixora-3d-stage)):not(header nav button):not(nav[aria-label="Mobile Workspaces"] button) {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.42),
+    0 4.5px 0 rgba(0, 0, 0, 0.48),
+    0 8px 16px rgba(0, 0, 0, 0.34);
+}
+
+button[class*="bg-[#f0a43b]"]:not([class*="bg-[#f0a43b]/"]):not(:disabled):not([role="menuitem"]) {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 248, 220, 0.32) 0%,
+    rgba(240, 164, 59, 0) 52%,
+    rgba(120, 62, 5, 0.22) 100%
+  );
+  animation: pixora-btn-3d-idle-glow 3s ease-in-out infinite;
+}
+
+/* Bold, brighter, larger, crystal-clear 3D hover on every button */
+button:not(:disabled):not([role="menuitem"]):not(header nav button):not(nav[aria-label="Mobile Workspaces"] button):hover {
+  z-index: 20;
+  transform: perspective(600px) translateY(-4px) rotateX(6deg) scale(1.1);
+  filter: brightness(1.24) contrast(1.06) saturate(1.14);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.32);
+}
+
+button.border:not(:disabled):not([role="menuitem"]):not(:has(.pixora-3d-stage)):hover,
+button[class*="bg-"]:not(:disabled):not([role="menuitem"]):not(:has(.pixora-3d-stage)):not(header nav button):not(nav[aria-label="Mobile Workspaces"] button):hover {
+  border-color: rgba(240, 164, 59, 0.72);
+  animation: pixora-btn-hover-pulse 1.5s ease-in-out infinite;
+}
+
+button[class*="bg-[#f0a43b]"]:not([class*="bg-[#f0a43b]/"]):not(:disabled):not([role="menuitem"]):hover {
+  filter: brightness(1.22) contrast(1.06) saturate(1.18);
+  animation: none;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -3px 0 rgba(120, 62, 5, 0.45),
+    0 8px 0 rgba(110, 56, 4, 0.56),
+    0 18px 36px rgba(240, 164, 59, 0.65),
+    0 0 22px rgba(255, 240, 190, 0.4);
+}
+
+button:not(:disabled):not([role="menuitem"]):not(header nav button):active {
+  transform: perspective(600px) translateY(2px) rotateX(-3deg) scale(0.96);
+  filter: brightness(0.98);
+}
+
+button.border:not(:disabled):not([role="menuitem"]):not(:has(.pixora-3d-stage)):active,
+button[class*="bg-"]:not(:disabled):not([role="menuitem"]):not(:has(.pixora-3d-stage)):not(header nav button):active {
+  animation: none;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(0, 0, 0, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* Workspace cards get extra deep, crisp glossy 3D lift */
+button.group:not(:disabled):hover {
+  z-index: 20;
+  transform: perspective(950px) translateY(-7px) rotateX(5deg) scale(1.045);
+  border-color: rgba(240, 164, 59, 0.8);
+  filter: brightness(1.16) contrast(1.05);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    0 10px 0 rgba(0, 0, 0, 0.36),
+    0 22px 42px rgba(240, 164, 59, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Top bar navigation links: bigger, brighter, sharper lift */
+header nav button:not(:disabled) {
+  transform-style: preserve-3d;
+}
+
+header nav button:not(:disabled):hover {
+  z-index: 20;
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.16);
+  text-shadow:
+    0 0 16px rgba(240, 164, 59, 0.72),
+    0 2px 8px rgba(255, 255, 255, 0.28);
+}
+
+/* Mobile bottom navigation buttons */
+nav[aria-label="Mobile Workspaces"] button:not(:disabled):hover,
+nav[aria-label="Mobile Workspaces"] button:not(:disabled):active {
+  z-index: 20;
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.12);
+  filter: brightness(1.22);
+}
+
+/* Files dropdown menu items: bold forward pop + bright highlight */
+button[role="menuitem"]:not(:disabled) {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease,
+    filter 180ms ease;
+}
+
+button[role="menuitem"]:not(:disabled):hover {
+  transform: translateY(-1px) scale(1.026);
+  filter: brightness(1.26) contrast(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 14px rgba(240, 164, 59, 0.22);
+}
+
+button[role="menuitem"]:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+/* Kinetic 3D Animated Icons on hover over any interactive control, card, or icon */
+svg.lucide:not(.animate-spin) {
+  transform-origin: center;
+  transition:
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 260ms ease,
+    color 200ms ease;
+}
+
+button:not(:disabled):hover svg.lucide:not(.animate-spin),
+a:hover svg.lucide:not(.animate-spin),
+label:hover svg.lucide:not(.animate-spin),
+[role="menuitem"]:not(:disabled):hover svg.lucide:not(.animate-spin),
+[role="button"]:hover svg.lucide:not(.animate-spin),
+svg.lucide:not(.animate-spin):hover {
+  animation:
+    pixora-icon-kinetic 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    pixora-icon-hover-breathe 1.35s ease-in-out 460ms infinite;
+  filter:
+    drop-shadow(0 0 10px rgba(240, 164, 59, 0.88))
+    drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
+}
+
+button.group:not(:disabled):hover svg.lucide:not(.animate-spin) {
+  filter:
+    drop-shadow(0 0 14px rgba(240, 164, 59, 0.96))
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+}
+
+/* Boost 3D circular Pixora logo pop on hover */
+.pixora-3d-stage {
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 280ms ease;
+}
+
+button:hover .pixora-3d-stage,
+.pixora-3d-stage:hover {
+  transform: perspective(600px) scale(1.22) rotateY(14deg);
+  filter: drop-shadow(0 0 22px rgba(240, 164, 59, 0.78));
+}
+
+.marching-ants {
+  animation: pixora-marching-ants 0.65s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
